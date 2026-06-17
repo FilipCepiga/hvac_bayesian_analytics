@@ -10,11 +10,11 @@ Bayesian Detection of Abnormal HVAC Operation in a Smart Building
 
 ## Slide 3 — Dataset
 - UCI Appliances Energy Prediction.
-- 10-minute measurements for approximately 4.5 months.
+- Full 10-minute dataset for approximately 4.5 months.
 - Appliance energy, lighting, indoor temperature/humidity and outdoor weather.
 
 ## Slide 4 — Preprocessing
-- Hourly aggregation.
+- Hourly aggregation of the full time span.
 - log(Appliances + 1).
 - Average indoor temperature/humidity.
 - DeltaT = indoor temperature - outdoor temperature.

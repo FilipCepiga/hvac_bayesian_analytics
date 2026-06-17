@@ -1,17 +1,23 @@
 from pathlib import Path
 import sys
 import numpy as np
+import os
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+os.environ.setdefault("MPLCONFIGDIR", str(PROJECT_ROOT / ".matplotlib"))
+
 import matplotlib.pyplot as plt
 import pandas as pd
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(PROJECT_ROOT / "src"))
 from hvac_project import load_data, preprocess
 
 FIG = PROJECT_ROOT / "outputs" / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 
-prep = preprocess(load_data(PROJECT_ROOT))
+raw_df = load_data(PROJECT_ROOT)
+print(f"Using data source: {raw_df.attrs.get('source_path', 'unknown')}")
+prep = preprocess(raw_df)
 df = prep.df.copy()
 
 plt.figure(figsize=(11, 4))

@@ -22,6 +22,12 @@ try:
     y = ds.data.targets.copy()
     # ucimlrepo may keep date in features or original; preserve known structure if available.
     df = pd.concat([X, y], axis=1)
+    if "date" in df.columns:
+        df["date"] = (
+            df["date"]
+            .astype(str)
+            .str.replace(r"^(\d{4}-\d{2}-\d{2})(\d{2}:\d{2}:\d{2})$", r"\1 \2", regex=True)
+        )
     # If target is appended at the end, move Appliances/lights near front only when present.
     df.to_csv(OUT, index=False)
     print(f"Saved: {OUT}")

@@ -10,7 +10,7 @@ The engineering motivation is predictive maintenance and energy management for H
 
 Dataset: **UCI Appliances Energy Prediction**.
 
-The dataset contains observations collected every 10 minutes for approximately 4.5 months in a low-energy house. It includes appliance energy consumption, lighting energy consumption, temperature and humidity from multiple rooms, and outdoor weather variables.
+The project uses the full UCI Appliances Energy Prediction CSV. The dataset contains observations collected every 10 minutes for approximately 4.5 months in a low-energy house. It includes appliance energy consumption, lighting energy consumption, temperature and humidity from multiple rooms, and outdoor weather variables.
 
 Input data include:
 
@@ -34,7 +34,7 @@ This transformation is justified because energy consumption is positive and righ
 Preprocessing consists of:
 
 1. parsing the timestamp and sorting the time series,
-2. aggregating observations from 10-minute resolution to hourly resolution to reduce MCMC cost,
+2. aggregating the complete 10-minute series to hourly resolution to reduce MCMC cost without shortening the 4.5-month time span,
 3. calculating average indoor temperature and humidity,
 4. creating the indoor-outdoor temperature difference,
 5. creating hour, day-of-week and weekend variables,

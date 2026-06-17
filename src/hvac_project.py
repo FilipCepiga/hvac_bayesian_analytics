@@ -15,22 +15,32 @@ class PreparedData:
     X2_cols: list[str]
 
 
-def load_data(project_root: Path) -> pd.DataFrame:
+def load_data(project_root: Path, allow_sample: bool = False) -> pd.DataFrame:
     raw = project_root / "data" / "raw" / "energydata_complete.csv"
     sample = project_root / "data" / "sample" / "energydata_sample.csv"
     if raw.exists():
         path = raw
-    elif sample.exists():
+    elif allow_sample and sample.exists():
         path = sample
     else:
-        raise FileNotFoundError("No data found. Run scripts/make_sample_data.py or scripts/download_data.py.")
+        raise FileNotFoundError(
+            "Full UCI data not found at data/raw/energydata_complete.csv. "
+            "Run scripts/download_data.py or download it manually from UCI. "
+            "For a smoke test only, call load_data(..., allow_sample=True)."
+        )
     df = pd.read_csv(path)
+    df.attrs["source_path"] = str(path)
     return df
 
 
 def preprocess(df: pd.DataFrame, freq: str = "1h") -> PreparedData:
     df = df.copy()
-    df["date"] = pd.to_datetime(df["date"])
+    df["date"] = (
+        df["date"]
+        .astype(str)
+        .str.replace(r"^(\d{4}-\d{2}-\d{2})(\d{2}:\d{2}:\d{2})$", r"\1 \2", regex=True)
+    )
+    df["date"] = pd.to_datetime(df["date"], format="%Y-%m-%d %H:%M:%S")
     df = df.sort_values("date")
     # Aggregate from 10-minute to hourly data to make MCMC faster.
     numeric_cols = [c for c in df.columns if c != "date"]
@@ -79,10 +89,10 @@ def preprocess(df: pd.DataFrame, freq: str = "1h") -> PreparedData:
     return PreparedData(df=df, X1_cols=x1_std, X2_cols=x2_std)
 
 
-def build_stan_data(prep: PreparedData, model: int = 1, max_n: int | None = 1000, prior_only: int = 0) -> dict:
+def build_stan_data(prep: PreparedData, model: int = 1, max_n: int | None = None, prior_only: int = 0) -> dict:
     df = prep.df.copy()
     if max_n is not None and len(df) > max_n:
-        # Use a deterministic evenly spaced subset for faster classroom MCMC.
+        # Optional deterministic subset for smoke tests or very constrained hardware.
         idx = np.linspace(0, len(df) - 1, max_n).astype(int)
         df = df.iloc[idx].reset_index(drop=True)
     if model == 1:

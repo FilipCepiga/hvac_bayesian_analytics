@@ -12,7 +12,7 @@ This repository contains a complete Data Analytics project implemented in Python
 Dataset: **UCI Appliances Energy Prediction**  
 Source: https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction
 
-The dataset contains 10-minute measurements collected for approximately 4.5 months in a low-energy house. It includes appliance energy consumption, lighting energy consumption, indoor temperature and humidity measurements from multiple rooms, and outdoor weather variables.
+The project uses the full UCI file `energydata_complete.csv`: 10-minute measurements collected for approximately 4.5 months in a low-energy house. It includes appliance energy consumption, lighting energy consumption, indoor temperature and humidity measurements from multiple rooms, and outdoor weather variables. During preprocessing the full 10-minute series is aggregated to hourly observations for Stan sampling; the time span is not shortened.
 
 ## Main idea
 
@@ -29,21 +29,19 @@ The second model is more realistic because it captures temporal inertia, daily s
 
 ```bash
 pip install -r requirements.txt
-python scripts/download_data.py      # preferred, downloads UCI data
-# or, for a smoke test without internet:
-python scripts/make_sample_data.py
+python scripts/download_data.py      # downloads the full UCI data to data/raw/
 python scripts/generate_eda_figures.py
 jupyter lab notebooks/01_bayesian_hvac_abnormal_operation.ipynb
 ```
 
-If `download_data.py` fails, download `energydata_complete.csv` manually from the UCI page and place it in `data/raw/`.
+If `download_data.py` fails, download `energydata_complete.csv` manually from the UCI page and place it in `data/raw/`. The normal pipeline requires this full CSV. The synthetic file created by `python scripts/make_sample_data.py` is only for smoke tests and must be enabled explicitly in code with `load_data(..., allow_sample=True)`.
 
 ## Project structure
 
 ```text
 data/
   raw/                 # original UCI CSV, not committed by default
-  sample/              # synthetic sample for smoke tests
+  sample/              # synthetic sample for explicit smoke tests only
 models/                # Stan models
 notebooks/             # main project notebook
 outputs/figures/       # generated plots
