@@ -2,7 +2,7 @@
 // It explains standardized energy consumption y using predictors X,
 // previous energy consumption y_lag, hour effects, and day-of-week effects.
 
-data {
+data 
   // N - number of observations
   // K - number of predictors
   // H - number of hour categories, usually 24
