@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" role="img" aria-labelledby="title1 desc1">
+<title id="title1">DAG for Model 1: normal regression</title><desc id="desc1">Predictors and prior parameters determine the mean and scale, which determine observations and posterior predictive replicates.</desc>
+<style>
+.title { font: 700 34px Arial, sans-serif; fill: #0b3d64; }
+.label { font: 22px Arial, sans-serif; fill: #18243b; text-anchor: middle; }
+.small { font: 19px Arial, sans-serif; fill: #6b7280; text-anchor: middle; }
+.box { stroke: #365675; stroke-width: 3; rx: 18; ry: 18; }
+.arrow { stroke: #173a5e; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+.plate { fill: none; stroke: #6b89a8; stroke-width: 3; rx: 26; ry: 26; }
+</style>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#173a5e"/></marker></defs>
+
+<rect width="1400" height="800" fill="white"/>
+<text x="700" y="65" class="title" text-anchor="middle">DAG Model 1: Normal Regression</text>
+<rect x="70" y="130" width="310" height="110" class="box" fill="#dfeaf5"/><text x="225" y="178" class="label">Priors: α, β, σ</text><text x="225" y="208" class="label"> </text>
+<rect x="70" y="330" width="310" height="120" class="box" fill="#e5f2eb"/><text x="225" y="370" class="label">Predictors X_t:</text><text x="225" y="400" class="label">weather, DeltaT,</text><text x="225" y="430" class="label">weekend, hour</text>
+<rect x="460" y="150" width="480" height="510" class="plate"/>
+<rect x="540" y="225" width="320" height="110" class="box" fill="#fff6d9"/><text x="700" y="270" class="label">Mean μ_t = α</text><text x="700" y="302" class="label">+ X_t β</text>
+<rect x="540" y="420" width="320" height="90" class="box" fill="#fff6d9"/><text x="700" y="475" class="label">Scale σ</text>
+<text x="700" y="645" class="small">repeated for t = 1, …, N</text>
+<rect x="1020" y="290" width="330" height="120" class="box" fill="#f9ecec"/><text x="1185" y="338" class="label">Observation y_t and</text><text x="1185" y="370" class="label">replicate y_rep,t</text>
+<path d="M380 185 L540 280" class="arrow"/><path d="M380 390 L540 290" class="arrow"/><path d="M860 280 L1020 335" class="arrow"/><path d="M860 465 L1020 360" class="arrow"/>
+</svg>

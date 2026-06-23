@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title2 desc2">
+<title id="title2">DAG for Model 2: Student-t time-series model</title><desc id="desc2">Predictors, lagged energy use, priors, and hour and day effects determine the conditional mean and Student-t observations.</desc>
+<style>
+.title { font: 700 34px Arial, sans-serif; fill: #0b3d64; }
+.label { font: 22px Arial, sans-serif; fill: #18243b; text-anchor: middle; }
+.small { font: 19px Arial, sans-serif; fill: #6b7280; text-anchor: middle; }
+.box { stroke: #365675; stroke-width: 3; rx: 18; ry: 18; }
+.arrow { stroke: #173a5e; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+.plate { fill: none; stroke: #6b89a8; stroke-width: 3; rx: 26; ry: 26; }
+</style>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#173a5e"/></marker></defs>
+
+<rect width="1400" height="900" fill="white"/>
+<text x="700" y="65" class="title" text-anchor="middle">DAG Model 2: Student-t Time-Series Model</text>
+<rect x="570" y="105" width="290" height="105" class="box" fill="#dfeaf5"/><text x="715" y="145" class="label">Priors: α, β, ρ, σ, ν,</text><text x="715" y="175" class="label">hour/day effects</text>
+<rect x="60" y="365" width="305" height="115" class="box" fill="#e5f2eb"/><text x="212" y="405" class="label">Predictors X_t:</text><text x="212" y="435" class="label">weather, DeltaT, RH,</text><text x="212" y="465" class="label">calendar</text>
+<rect x="60" y="585" width="305" height="90" class="box" fill="#e5f2eb"/><text x="212" y="640" class="label">Lagged y_(t−1)</text>
+<rect x="380" y="220" width="580" height="590" class="plate"/>
+<rect x="435" y="275" width="270" height="85" class="box" fill="#eeeefd"/><text x="570" y="325" class="label">Hour/day effects γ</text>
+<rect x="535" y="445" width="380" height="120" class="box" fill="#fff6d9"/><text x="725" y="485" class="label">μ_t = α + ρ y_(t−1)</text><text x="725" y="517" class="label">+ X_t β + γ_h + γ_d</text>
+<rect x="610" y="640" width="240" height="85" class="box" fill="#fff6d9"/><text x="730" y="692" class="label">σ and ν</text>
+<text x="670" y="790" class="small">repeated for t = 1, …, N</text>
+<rect x="1025" y="470" width="330" height="115" class="box" fill="#f9ecec"/><text x="1190" y="515" class="label">y_t ∼ Student-t and</text><text x="1190" y="548" class="label">replicate y_rep,t</text>
+<path d="M715 210 L570 275" class="arrow"/><path d="M715 210 L715 445" class="arrow"/><path d="M570 360 L615 445" class="arrow"/><path d="M365 420 L535 490" class="arrow"/><path d="M365 630 L535 520" class="arrow"/><path d="M915 505 L1025 530" class="arrow"/><path d="M850 680 L1025 550" class="arrow"/>
+</svg>
